@@ -13,11 +13,11 @@
     </b>
   </h3>
   <b>
-    Internal Source Based on Hoppscotch - API Dog
+    AI-powered API development, testing and documentation — built on Hoppscotch
   </b>
   <p>
 
-[![contributions welcome](https://img.shields.io/badge/contributions-welcome-brightgreen?logo=github)](CODE_OF_CONDUCT.md) [![Website](https://avatars.githubusercontent.com/app-apilab?s=16)](https://app.apilab.work)
+[![Version](https://img.shields.io/badge/version-2026.9-0D9373)](./CHANGELOG.md) [![Docs](https://img.shields.io/badge/docs-docs.apilab.work-07C983)](https://docs.apilab.work) [![MCP](https://img.shields.io/badge/MCP-mcp.apilab.work-333333)](https://docs.apilab.work/documentation/features/mcp-server) [![Report an issue](https://img.shields.io/badge/issues-GitHub-333333?logo=github)](https://github.com/luongquochai/apilab/issues/new/choose)
 
   </p>
   <p>
@@ -40,236 +40,127 @@
   </p>
 </div>
 
-_We highly recommend you take a look at the [**API Lab Documentation**](https://docs.apilab.work) to learn more about the app._
+_This repository is the public home of API Lab: release announcements, release notes and issue reports. Take a look at the [**API Lab Documentation**](https://docs.apilab.work) to learn more about the app._
 
-#### **Support**
+- 🌐 Web app: [app.apilab.work](https://app.apilab.work)
+- 🏠 Home: [apilab.work](https://apilab.work)
+- 📚 Docs: [docs.apilab.work](https://docs.apilab.work)
+- 🤖 MCP server: `https://mcp.apilab.work/mcp`
 
-[![Send me an email](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white&)](mailto:luongquochai0707@gmail.com)
-[![Discuss on GitHub](https://img.shields.io/badge/discussions-GitHub-333333?logo=github)](https://github.com/luongquochai/apilab/discussions)
+## What's new
 
-### **Features**
+Highlights since **v2026.9** — see the [CHANGELOG](./CHANGELOG.md) for the full list.
 
-❤️ **Lightweight:** Crafted with minimalistic UI design.
+- 💬 **AI Assistant (Beta)** — a chat pane that finds, opens, sends, debugs, scripts, documents and saves requests, imports and runs collections, and manages environments for you, using your own AI provider.
+- 🏃 **Collection Runner** — runs each request's test cases inside a collection run, with a slide-out summary.
+- 🔗 **Collection sharing** — one link per collection or folder, with team access requests.
+- 🍪 **Response Cookies tab**, 🔐 **encrypted secrets at rest**, 🎨 **Cream theme**, and an in-app **product tour** for MCP.
 
-⚡️ **Fast:** Send requests and get responses in real time.
+And in **v2026.9**: the **API Lab MCP Server**, **MCP Relay**, the server-side **Agent Control Plane** with policy and risk scoring, and Postman script compatibility (`pm.*`, `CryptoJS`).
 
-֎ **AI Integrations:**
+## Features
 
-1. API testing:
+### ֎ AI
 
-- Generate body request
-- Generate pre-request script
-- Generate post-request script
+**AI Assistant (Beta)** — chat with an assistant docked beside your work. It acts through the app's own features, so anything it does is something a button already does.
 
-2. Generate Test cases:
+- Bring your own model: DeepSeek, OpenAI, Ollama (local) or any OpenAI-compatible endpoint. Your browser talks to the provider directly with your own key.
+- `/` skills: import a collection, explain a request, build a body, write tests and assertions, debug a response, document a request, security review, move credentials to secrets, run or export a collection.
+- Confirmation cards before anything is changed or deleted, a visible log of every action, and conversation history kept encrypted for 7 days.
+- Off by default in team workspaces until a team Owner turns it on.
 
-- Support generate test cases for API testing with options modal or prompt
+**AI-generated content**
+
+- Request body, pre-request scripts and post-request tests
+- Request naming in your chosen style
+- **Test cases** from an options modal or a custom prompt — run through the server-side control plane and judged against each case's expected status
   <img src="./assets/generate-testcases.png" alt="Generate Test Cases">
-
-3. Generate K6 Script:
-
-- Support generate k6 script for API testing with options modal or prompt
+- **k6 load-test scripts** from an options modal or a prompt
   <img src="./assets/generate-k6-script.png" alt="Generate K6 Script">
 
-4. Integrate with [Scalar](https://scalar.com/#api-docs)
+> **[Docs: AI Assistant](https://docs.apilab.work/documentation/features/ai-assistant)** · **[AI Features](https://docs.apilab.work/documentation/features/ai-features)**
 
-- Support modern render OpenAPI/Swagger documents and publish docs with self-host.
+### 🤖 MCP Server & Agent Control Plane
+
+Give AI agents safe access to your workspace over the [Model Context Protocol](https://modelcontextprotocol.io).
+
+- **50+ tools**: browse collections and requests, read OpenAPI documents, plan and run requests and collection runs, manage collections, requests, environments and variables, import/export (Postman, OpenAPI, HAR), author and record test cases, automation scoring.
+- **The agent never composes the request** — every run is `plan_request` → `execute_planned_action`, built from your saved data and fingerprinted, so what was approved is exactly what runs.
+- **Policy** — production (and critical-risk calls elsewhere) stops for a human confirmation inside the agent's client; everything else is governed by the token's capabilities and a per-call risk score.
+- **Secrets stay server-side** — sensitive headers must reference `secret` variables; values never reach the model, the stored plan or the audit trail.
+- **MCP Connections** — scoped tokens per workspace with Read-only / Author / Full-access presets, expiry, rotation and revocation, plus ready-to-paste configs for VS Code, Cursor, Claude Desktop and Codex.
+- **MCP Relay** — reach `localhost` and private networks through the API Lab Agent.
+- **Evidence & audit** — every execution and repository write is recorded with a trace id.
+
+```bash
+claude mcp add --transport http apilab https://mcp.apilab.work/mcp --header "Authorization: Bearer apilab_sk_..."
+```
+
+> **[Docs: MCP Server](https://docs.apilab.work/documentation/features/mcp-server)** · **[Connect your AI client](https://docs.apilab.work/guides/articles/connect-ai-clients-to-apilab-mcp)**
+
+### 📚 API Design & Documentation
+
+- **Design tab** — document each request's parameters, body schema, responses and examples as OpenAPI 3.0, in a table editor or as YAML, with **Smart Import** to annotate fields with AI.
+- Mark requests **sensitive** to keep their data out of AI prompts.
+- Render and publish documentation with [Scalar](https://scalar.com/#api-docs).
   <img src="./assets/generate-doc.png" alt="Generate Docs">
 
-🗄️ **HTTP Methods:** Request methods define the type of action you are requesting to be performed.
+### 🧪 Testing & Automation
 
-- `GET` - Requests retrieve resource information
-- `POST` - The server creates a new entry in a database
-- `PUT` - Updates an existing resource
-- `PATCH` - Very similar to `PUT` but makes a partial update on a resource
-- `DELETE` - Deletes resource or related component
-- `HEAD` - Retrieve response headers identical to those of a GET request, but without the response body.
-- `CONNECT` - Establishes a tunnel to the server identified by the target resource
-- `OPTIONS` - Describe the communication options for the target resource
-- `TRACE` - Performs a message loop-back test along the path to the target resource
-- `<custom>` - Some APIs use custom request methods such as `LIST`. Type in your custom methods.
+- **Pre-request scripts and post-request tests** in JavaScript, with Postman compatibility: `pm.*`, `pm.collectionVariables`, `pm.variables` and a built-in `CryptoJS`.
+- Scripts run in a sandbox with execution-time, memory and stack limits.
+- **Collection Runner** — run a collection including each request's test cases, with a run summary.
+- **Test cases** per request — create, generate, run, and import/export with Excel.
+- **Automation scoring** to track how much of an API is covered by automation.
+- **Mock servers** that serve your saved examples.
 
-🌈 **Theming:** Customizable combinations for background, foreground, and accent colors — [customize now](https://hoppscotch.io/settings).
+### 🚀 Requests & Responses
 
-- Choose a theme: System preference, Light, Dark, and Black
-- Choose accent colors: Green, Teal, Blue, Indigo, Purple, Yellow, Orange, Red, and Pink
-- Distraction-free Zen mode
+- All HTTP methods, including custom ones
+- Params, headers, body (JSON, FormData, raw and more), bulk edit
+- Authorization: None, Basic, Bearer, API Key, OAuth 2.0, OIDC/PKCE, Digest, AWS Signature and more
+- Response viewer: raw, JSON, table, HTML, XML, image, PDF, audio and video — copy, download, or save as an example
+- **Response Cookies tab** showing every `Set-Cookie` a response sets
+- Code snippets for 10+ languages, import from `cURL`, shareable links
 
-_Customized themes are synced with your cloud/local session._
+### 🗂️ Collections, Environments & Variables
 
-🔥 **PWA:** Install as a [Progressive Web App](https://web.dev/progressive-web-apps) on your device.
+- Unlimited collections, nested folders and requests, synced to your account
+- **Import**: Postman, OpenAPI/Swagger, HAR, Insomnia, API Lab · **Export**: API Lab JSON, Postman v2.1, OpenAPI 3.1
+- **Collection sharing** — one link per collection, team access requests
+- Environments, collection variables and request variables, with `<<var>>` and `{{var}}` syntax and predefined generators like `<<$guid>>` and `<<$timestamp>>`
+- **Secret variables** encrypted at rest, convertible between plain and secret in place
 
-- Instant loading with Service Workers
-- Offline support
-- Low RAM/memory and CPU usage
+### 👥 Teams & Workspaces
 
-🚀 **Request:** Retrieve response from endpoint instantly.
+- Personal and team workspaces with role-based access (Owner, Editor, Viewer)
+- Real-time sync of collections, environments, history and settings across devices
+- Sign in with GitHub, Google, email or SSO[^EE]
+- Admin dashboard: insights, users and teams
 
-1. Choose `method`
-2. Enter `URL`
-3. Send
+### 🔌 Protocols
 
-- Copy/share public "Share URL"
-- Generate/copy request code snippets for 10+ languages and frameworks
-- Import `cURL`
-- Label requests
+REST · GraphQL · WebSocket · Server-Sent Events · Socket.IO · MQTT · MCP client (inspect and call any MCP server)
 
-🔌 **WebSocket:** Establish full-duplex communication channels over a single TCP connection.
+### 🌐 Interceptors
 
-📡 **Server-Sent Events:** Receive a stream of updates from a server over an HTTP connection without resorting to polling.
+Browser, Proxy, Browser Extension and the **API Lab Agent** — to work around CORS and reach `localhost` or private APIs.
 
-🌩 **Socket.IO:** Send and Receive data with the SocketIO server.
+### 🎨 Experience
 
-🦟 **MQTT:** Subscribe and Publish to topics of an MQTT Broker.
-
-🔮 **GraphQL:** GraphQL is a query language for APIs and a runtime for fulfilling those queries with your existing data.
-
-- Set endpoint and get schema
-- Multi-column docs
-- Set custom request headers
-- Query schema
-- Get query response
-
-🔐 **Authorization:** Allows to identify the end-user.
-
-- None
-- Basic
-- Bearer Token
-- OAuth 2.0
-- OIDC Access Token/PKCE
-
-📢 **Headers:** Describes the format the body of your request is being sent in.
-
-📫 **Parameters:** Use request parameters to set varying parts in simulated requests.
-
-📃 **Request Body:** Used to send and receive data via the REST API.
-
-- Set `Content Type`
-- FormData, JSON, and many more
-- Toggle between key-value and RAW input parameter list
-
-📮 **Response:** Contains the status line, headers, and the message/response body.
-
-- Copy the response to the clipboard
-- Download the response as a file
-- View response headers
-- View raw and preview HTML, image, JSON, and XML responses
-
-⏰ **History:** Request entries are synced with your cloud/local session storage.
-
-📁 **Collections:** Keep your API requests organized with collections and folders. Reuse them with a single click.
-
-- Unlimited collections, folders, and requests
-- Nested folders
-- Export and import as a file or GitHub gist
-
-_Collections are synced with your cloud/local session storage._
-
-📜 **Pre-Request Scripts:** Snippets of code associated with a request that is executed before the request is sent.
-
-- Set environment variables
-- Include timestamp in the request headers
-- Send a random alphanumeric string in the URL parameters
-- Any JavaScript functions
-
-👨‍👩‍👧‍👦 **Teams:** Helps you collaborate across your teams to design, develop, and test APIs faster.
-
-- Create unlimited teams
-- Create unlimited shared collections
-- Create unlimited team members
-- Role-based access control
-- Cloud sync
-- Multiple devices
-
-👥 **Workspaces:** Organize your personal and team collections environments into workspaces. Easily switch between workspaces to manage multiple projects.
-
-- Create unlimited workspaces
-- Switch between personal and team workspaces
-
-⌨️ **Keyboard Shortcuts:** Optimized for efficiency.
-
-> **[Read our documentation on Keyboard Shortcuts](https://docs.apilab.work/documentation/features/shortcuts)**
-
-🌐 **Proxy:** Enable Proxy Mode from Settings to access blocked APIs.
-
-- Hide your IP address
-- Fixes [`CORS`](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) (Cross-Origin Resource Sharing) issues
-- Access APIs served in non-HTTPS (`http://`) endpoints
-- Use your Proxy URL
-
-_Official proxy server is hosted by API Lab Proxy - **[GitHub](https://github.com/apilab/proxy)** - **[Privacy Policy](https://docs.apilab.work/support/privacy)**._
-
-🌎 **i18n:** Experience the app in your language.
-
-Help us to translate API Lab. Please read [`TRANSLATIONS`](TRANSLATIONS.md) for details on our [`CODE OF CONDUCT`](CODE_OF_CONDUCT.md) and the process for submitting pull requests to us.
-
-☁️ **Auth + Sync:** Sign in and sync your data in real-time across all your devices.
-
-**Sign in with:**
-
-- GitHub
-- Google
-- Email
-- SSO (Single Sign-On)[^EE]
-
-**🔄 Synchronize your data:** Handoff to continue tasks on your other devices.
-
-- Workspaces
-- History
-- Collections
-- Environments
-- Settings
-
-✅ **Post-Request Tests:** Write tests associated with a request that is executed after the request's response.
-
-- Check the status code as an integer
-- Filter response headers
-- Parse the response data
-- Set environment variables
-- Write JavaScript code
-
-🌱 **Environments:** Environment variables allow you to store and reuse values in your requests and scripts.
-
-- Unlimited environments and variables
-- Initialize through the pre-request script
-- Export as / import from GitHub gist
-
-<details>
-  <summary><i>Use-cases</i></summary>
-
----
-
-- By storing a value in a variable, you can reference it throughout your request section
-- If you need to update the value, you only have to change it in one place
-- Using variables increases your ability to work efficiently and minimizes the likelihood of error
-
----
-
-</details>
-
-🚚 **Bulk Edit:** Edit key-value pairs in bulk.
-
-- Entries are separated by newline
-- Keys and values are separated by `:`
-- Prepend `#` to any row you want to add but keep disabled
-
-🎛️ **Admin dashboard:** Manage your team and invite members.
-
-- Insights
-- Manage users
-- Manage teams
-
-## **Demo**
-
-- Web : [app.apilab.work](https://app.apilab.work)
-- Home: [apilab.work](https://apilab.work)
-- Docs: [docs.apilab.work](https://docs.apilab.work)
+- Themes: System, Light, Dark, Black and **Cream**, with accent colors and Zen mode
+- Installable PWA, keyboard shortcuts, Spotlight search, i18n
+- In-app product tour for MCP and the Agent interceptor
 
 ## Usage
 
-1. Provide your API endpoint in the URL field
-2. Click "Send" to simulate the request
-3. View the response
+1. Open [app.apilab.work](https://app.apilab.work) and sign in
+2. Enter a URL (or import a collection) and click **Send**
+3. Save it to a collection, add tests — or just ask the **Assistant**
+
+## Reporting issues
+
+Found a bug or want a feature? [Open an issue](https://github.com/luongquochai/apilab/issues/new/choose) using one of the templates.
 
 ## Contributing
 
@@ -288,6 +179,6 @@ This project owes its existence to the collective efforts of all those who contr
 
 ## License
 
-This project is licensed under the [MIT License](https://opensource.org/licenses/MIT) — see the [`LICENSE`](LICENSE) file for details.
+API Lab is based on [Hoppscotch](https://github.com/hoppscotch/hoppscotch) and is licensed under the [MIT License](https://opensource.org/licenses/MIT).
 
 [^EE]: Enterprise edition feature. [Learn more](https://docs.apilab.work/documentation/self-host/getting-started).
