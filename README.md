@@ -17,7 +17,7 @@
   </b>
   <p>
 
-[![Version](https://img.shields.io/badge/version-2026.9-0D9373)](./CHANGELOG.md) [![Docs](https://img.shields.io/badge/docs-docs.apilab.work-07C983)](https://docs.apilab.work) [![MCP](https://img.shields.io/badge/MCP-mcp.apilab.work-333333)](https://docs.apilab.work/documentation/features/mcp-server) [![Report an issue](https://img.shields.io/badge/issues-GitHub-333333?logo=github)](https://github.com/luongquochai/apilab/issues/new/choose)
+[![Version](https://img.shields.io/badge/version-2026.11-0D9373)](./CHANGELOG.md) [![Docs](https://img.shields.io/badge/docs-docs.apilab.work-07C983)](https://docs.apilab.work) [![MCP](https://img.shields.io/badge/MCP-mcp.apilab.work-333333)](https://docs.apilab.work/documentation/features/mcp-server) [![Report an issue](https://img.shields.io/badge/issues-GitHub-333333?logo=github)](https://github.com/luongquochai/apilab/issues/new/choose)
 
   </p>
   <p>
@@ -49,14 +49,14 @@ _This repository is the public home of API Lab: release announcements, release n
 
 ## What's new
 
-Highlights since **v2026.9** — see the [CHANGELOG](./CHANGELOG.md) for the full list.
+Highlights of **v2026.11** — read the [release notes](https://apilab.work/releases/release-notes-v2026-11-0) or the [CHANGELOG](./CHANGELOG.md).
 
 - 💬 **AI Assistant (Beta)** — a chat pane that finds, opens, sends, debugs, scripts, documents and saves requests, imports and runs collections, and manages environments for you, using your own AI provider.
 - 🏃 **Collection Runner** — runs each request's test cases inside a collection run, with a slide-out summary.
 - 🔗 **Collection sharing** — one link per collection or folder, with team access requests.
 - 🍪 **Response Cookies tab**, 🔐 **encrypted secrets at rest**, 🎨 **Cream theme**, and an in-app **product tour** for MCP.
 
-And in **v2026.9**: the **API Lab MCP Server**, **MCP Relay**, the server-side **Agent Control Plane** with policy and risk scoring, and Postman script compatibility (`pm.*`, `CryptoJS`).
+Previously, in **v2026.9**: the **API Lab MCP Server**, **MCP Relay**, the server-side **Agent Control Plane** with policy and risk scoring, and Postman script compatibility (`pm.*`, `CryptoJS`).
 
 ## Features
 

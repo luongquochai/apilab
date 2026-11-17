@@ -3,7 +3,7 @@
 Release notes for every version live at [apilab.work/releases](https://apilab.work). The app's
 **What's new** popup reads the link for its version from [`releases/`](./releases).
 
-## Unreleased — live on app.apilab.work since v2026.9
+## v2026.11 — [release notes](https://apilab.work/releases/release-notes-v2026-11-0)
 
 ### AI Assistant (Beta)
 
