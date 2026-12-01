@@ -3,6 +3,27 @@
 Release notes for every version live at [apilab.work/releases](https://apilab.work). The app's
 **What's new** popup reads the link for its version from [`releases/`](./releases).
 
+## v2026.12 — [release notes](https://apilab.work/releases/release-notes-v2026-12-0)
+
+### API Lab Desktop
+
+- Desktop app for Linux (`.deb`, `.AppImage`) and Windows (`.msi`, portable `.zip`), published on
+  this repository's [releases](https://github.com/luongquochai/apilab/releases?q=desktop-v&expanded=true).
+- Signs in to the same account and syncs the same workspaces as app.apilab.work; requests are sent
+  by the app, without the browser's CORS limits.
+- Sign-in through the browser; tokens kept in the OS credential store.
+- Not code-signed yet (Windows SmartScreen warns once); no macOS build and no auto-update yet.
+- The web app's Download menu links the Linux and Windows builds.
+
+### Other changes
+
+- Christmas header (snow, bells, festive logo and favicon), switched on by an admin.
+- Each signed-in device keeps its own session; an interrupted session refresh no longer signs you out.
+- OpenAPI import keeps every named example as a saved example; the mock server picks examples within the matched route.
+- Fixes: a team import appearing only after a reload, moved folders jumping back, saving existing
+  personal requests, missing cookies in the Cookies tab, server-side runs ignoring Current values.
+- Server dependencies and the production image updated with the latest security fixes.
+
 ## v2026.11 — [release notes](https://apilab.work/releases/release-notes-v2026-11-0)
 
 ### AI Assistant (Beta)

@@ -17,7 +17,7 @@
   </b>
   <p>
 
-[![Version](https://img.shields.io/badge/version-2026.11-0D9373)](./CHANGELOG.md) [![Docs](https://img.shields.io/badge/docs-docs.apilab.work-07C983)](https://docs.apilab.work) [![MCP](https://img.shields.io/badge/MCP-mcp.apilab.work-333333)](https://docs.apilab.work/documentation/features/mcp-server) [![Report an issue](https://img.shields.io/badge/issues-GitHub-333333?logo=github)](https://github.com/luongquochai/apilab/issues/new/choose)
+[![Version](https://img.shields.io/badge/version-2026.12-0D9373)](./CHANGELOG.md) [![Docs](https://img.shields.io/badge/docs-docs.apilab.work-07C983)](https://docs.apilab.work) [![MCP](https://img.shields.io/badge/MCP-mcp.apilab.work-333333)](https://docs.apilab.work/documentation/features/mcp-server) [![Report an issue](https://img.shields.io/badge/issues-GitHub-333333?logo=github)](https://github.com/luongquochai/apilab/issues/new/choose)
 
   </p>
   <p>
@@ -43,20 +43,19 @@
 _This repository is the public home of API Lab: release announcements, release notes and issue reports. Take a look at the [**API Lab Documentation**](https://docs.apilab.work) to learn more about the app._
 
 - 🌐 Web app: [app.apilab.work](https://app.apilab.work)
+- 🖥️ Desktop app: [Linux and Windows downloads](https://github.com/luongquochai/apilab/releases?q=desktop-v&expanded=true)
 - 🏠 Home: [apilab.work](https://apilab.work)
 - 📚 Docs: [docs.apilab.work](https://docs.apilab.work)
 - 🤖 MCP server: `https://mcp.apilab.work/mcp`
 
 ## What's new
 
-Highlights of **v2026.11** — read the [release notes](https://apilab.work/releases/release-notes-v2026-11-0) or the [CHANGELOG](./CHANGELOG.md).
+Highlights of **v2026.12** — read the [release notes](https://apilab.work/releases/release-notes-v2026-12-0) or the [CHANGELOG](./CHANGELOG.md).
 
-- 💬 **AI Assistant (Beta)** — a chat pane that finds, opens, sends, debugs, scripts, documents and saves requests, imports and runs collections, and manages environments for you, using your own AI provider.
-- 🏃 **Collection Runner** — runs each request's test cases inside a collection run, with a slide-out summary.
-- 🔗 **Collection sharing** — one link per collection or folder, with team access requests.
-- 🍪 **Response Cookies tab**, 🔐 **encrypted secrets at rest**, 🎨 **Cream theme**, and an in-app **product tour** for MCP.
+- 🖥️ **API Lab Desktop** for Linux (`.deb`, `.AppImage`) and Windows (`.msi`, portable `.zip`) — same account and workspaces as the web app, requests without CORS limits, sign-in through your browser, session kept in the OS credential store. [Download](https://github.com/luongquochai/apilab/releases?q=desktop-v&expanded=true) · [Docs](https://docs.apilab.work/documentation/clients/desktop)
+- 🎄 A Christmas header for the season, plus a round of small fixes to sessions, imports and sync.
 
-Previously, in **v2026.9**: the **API Lab MCP Server**, **MCP Relay**, the server-side **Agent Control Plane** with policy and risk scoring, and Postman script compatibility (`pm.*`, `CryptoJS`).
+Previously, in **v2026.11**: the **AI Assistant (Beta)**, test cases in the **Collection Runner**, **collection sharing**, the response **Cookies** tab and **encrypted secrets at rest**. In **v2026.9**: the **API Lab MCP Server**, **MCP Relay** and the **Agent Control Plane**.
 
 ## Features
 
